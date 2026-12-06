@@ -6,10 +6,11 @@ function createAuthInstance() {
   const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
   const lanClientUrl = process.env.LAN_CLIENT_URL;
   const trustedOrigins = lanClientUrl ? [clientUrl, lanClientUrl] : [clientUrl];
+  const isHttps = (process.env.BETTER_AUTH_URL || "").startsWith("https://");
 
   return betterAuth({
     database: mongodbAdapter(getNativeDb(), {
-      transaction: false, // Safe for standalone local MongoDB without replica set
+      transaction: false, // Safe for standalone MongoDB without replica set
     }),
     baseURL: process.env.BETTER_AUTH_URL || "http://localhost:5000",
     secret:
@@ -42,8 +43,8 @@ function createAuthInstance() {
     advanced: {
       defaultCookieAttributes: {
         httpOnly: true,
-        sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
+        sameSite: isHttps ? "none" : "lax",
+        secure: isHttps,
       },
     },
   });
@@ -68,8 +69,9 @@ export function initAuth(): AuthInstance {
  */
 export function getAuth(): AuthInstance {
   if (!authInstance) {
-    throw new Error("Better Auth is not initialized. Call initAuth() after connectDB().");
+    throw new Error(
+      "Better Auth is not initialized. Call initAuth() after connectDB()."
+    );
   }
   return authInstance;
 }
-
