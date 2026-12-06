@@ -128,3 +128,156 @@
     @apply font-sans;
   }
 }
+
+/* Warm Culinary 3D & Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(255, 251, 247, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(234, 88, 12, 0.14);
+  box-shadow:
+    0 8px 32px rgba(28, 25, 23, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.dark .glass-panel {
+  background: rgba(28, 25, 23, 0.78);
+  border: 1px solid rgba(251, 146, 60, 0.18);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.btn-3d {
+  position: relative;
+  overflow: hidden;
+  border-bottom-width: 4px;
+  border-bottom-color: #9a3412;
+  transition: transform 140ms ease, border-bottom-width 140ms ease, box-shadow 140ms ease;
+  box-shadow:
+    0 6px 16px -3px rgba(234, 88, 12, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.btn-3d:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 22px -3px rgba(234, 88, 12, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-3d:active {
+  border-bottom-width: 0px;
+  transform: translateY(3px);
+  box-shadow: 0 2px 6px -1px rgba(234, 88, 12, 0.25);
+}
+
+.btn-3d-outline {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(234, 88, 12, 0.22);
+  border-bottom-width: 3px;
+  border-bottom-color: rgba(234, 88, 12, 0.35);
+  transition: transform 140ms ease, border-bottom-width 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+  box-shadow:
+    0 4px 12px -2px rgba(28, 25, 23, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.btn-3d-outline:hover {
+  transform: translateY(-1px);
+  border-color: rgba(234, 88, 12, 0.55);
+  box-shadow: 0 8px 18px -4px rgba(234, 88, 12, 0.2);
+}
+
+.btn-3d-outline:active {
+  border-bottom-width: 1px;
+  transform: translateY(2px);
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(110%) skewX(-20deg);
+}
+
+.card-3d-rim {
+  border: 1px solid rgba(234, 88, 12, 0.14);
+  box-shadow:
+    0 12px 28px -10px rgba(28, 25, 23, 0.12),
+    0 2px 6px -1px rgba(234, 88, 12, 0.06);
+  transition: box-shadow 300ms ease, border-color 300ms ease;
+}
+
+.group:hover .card-3d-rim,
+.card-3d-rim:hover {
+  border-color: rgba(234, 88, 12, 0.38);
+  box-shadow:
+    0 20px 38px -12px rgba(234, 88, 12, 0.22),
+    0 4px 12px -2px rgba(245, 158, 11, 0.14);
+}
+
+.perspective-container {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float {
+  animation: float 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 4.5s ease-in-out 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-delayed {
+    animation: none;
+  }
+  .btn-3d:hover,
+  .btn-3d:active,
+  .btn-3d-outline:hover,
+  .btn-3d-outline:active {
+    transform: none;
+  }
+  .btn-sheen::after {
+    display: none;
+  }
+}
